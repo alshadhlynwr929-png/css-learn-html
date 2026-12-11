@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="t d">
+  <title id="t">Stack and heap in Java</title>
+  <desc id="d">Primitive variables on the stack hold values directly. Object variables hold references to objects on the heap.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .h{font-family:Arial,Helvetica,sans-serif;font-weight:700;fill:#0f172a}
+      .s{font-family:Arial,Helvetica,sans-serif;fill:#64748b}
+      .b{font-family:Arial,Helvetica,sans-serif;font-weight:600;fill:#1e293b}
+      .c{font-family:'Courier New',monospace;fill:#0f172a}
+      .l{stroke:#64748b;stroke-width:1.8;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="560" fill="#ffffff"/>
+  <text class="h" x="48" y="48" font-size="26">Where values live: stack vs heap</text>
+  <text class="s" x="48" y="76" font-size="15">A variable always stores a value. For an object, that value is a reference to the heap.</text>
+
+  <rect x="48" y="104" width="360" height="390" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="b" x="68" y="136" font-size="17">STACK</text>
+  <text class="s" x="68" y="158" font-size="12.5">one per thread · fast · automatic</text>
+  <rect x="68" y="176" width="320" height="294" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="s" x="84" y="200" font-size="13">main() frame</text>
+
+  <text class="c" x="84" y="236" font-size="14">int age = 30;</text>
+  <rect x="300" y="218" width="70" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text class="c" x="335" y="238" font-size="13" text-anchor="middle">30</text>
+
+  <text class="c" x="84" y="292" font-size="14">Person p;</text>
+  <rect x="280" y="274" width="90" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text class="c" x="325" y="294" font-size="12" text-anchor="middle">ref 0x1A</text>
+
+  <text class="c" x="84" y="348" font-size="14">int[] scores;</text>
+  <rect x="280" y="330" width="90" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text class="c" x="325" y="350" font-size="12" text-anchor="middle">ref 0x2B</text>
+
+  <text class="s" x="84" y="406" font-size="12.5">Primitives hold the value.</text>
+  <text class="s" x="84" y="428" font-size="12.5">References hold an address.</text>
+  <text class="s" x="84" y="450" font-size="12.5">Local variables must be initialized.</text>
+
+  <rect x="440" y="104" width="472" height="390" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="b" x="460" y="136" font-size="17">HEAP</text>
+  <text class="s" x="460" y="158" font-size="12.5">shared by threads · garbage-collected</text>
+
+  <rect x="470" y="180" width="412" height="106" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text class="b" x="490" y="208" font-size="14">Person object @ 0x1A</text>
+  <text class="c" x="490" y="234" font-size="13">name = ref 0x3C</text>
+  <text class="c" x="490" y="258" font-size="13">age  = 30</text>
+
+  <rect x="500" y="330" width="160" height="66" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text class="b" x="518" y="356" font-size="13">String @ 0x3C</text>
+  <text class="c" x="518" y="380" font-size="14">"Ada"</text>
+
+  <rect x="690" y="330" width="192" height="90" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="b" x="708" y="356" font-size="13">int[] @ 0x2B</text>
+  <g font-family="'Courier New',monospace" font-size="13" text-anchor="middle">
+    <rect x="708" y="370" width="40" height="28" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="728" y="389">10</text>
+    <rect x="756" y="370" width="40" height="28" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="776" y="389">20</text>
+    <rect x="804" y="370" width="40" height="28" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="824" y="389">30</text>
+  </g>
+
+  <path class="l" d="M370 289 C410 289 430 233 466 233" marker-end="url(#a)"/>
+  <path class="l" d="M660 286 C660 306 600 314 580 326" marker-end="url(#a)"/>
+  <path class="l" d="M325 360 C325 430 400 450 600 450 C700 450 780 450 780 424" marker-end="url(#a)"/>
+
+  <text class="s" x="48" y="530" font-size="13">Assignment copies the variable's value. For objects, both variables can point to the same object.</text>
+  <text class="s" x="48" y="550" font-size="13">Python names are references too — Java simply makes the distinction between primitives and objects visible.</text>
+</svg>

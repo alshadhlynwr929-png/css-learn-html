@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="t d">
+  <title id="t">String equality in Java</title>
+  <desc id="d">The == operator compares references. The equals method compares characters. String literals share the string pool; new String creates a separate object.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .h{font-family:Arial,Helvetica,sans-serif;font-weight:700;fill:#0f172a}
+      .s{font-family:Arial,Helvetica,sans-serif;fill:#64748b}
+      .b{font-family:Arial,Helvetica,sans-serif;font-weight:600;fill:#1e293b}
+      .c{font-family:'Courier New',monospace;fill:#0f172a}
+      .l{stroke:#64748b;stroke-width:1.8;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <text class="h" x="48" y="48" font-size="26">== vs .equals()</text>
+  <text class="s" x="48" y="76" font-size="15">== asks “same object?”. equals() asks “same characters?”.</text>
+
+  <rect x="48" y="104" width="300" height="230" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="b" x="68" y="136" font-size="16">STACK</text>
+  <text class="c" x="68" y="180" font-size="12.5">String a = "hi";</text>
+  <rect x="290" y="162" width="40" height="26" rx="5" fill="#fef3c7" stroke="#d97706"/>
+  <text class="c" x="310" y="180" font-size="10" text-anchor="middle">0x1A</text>
+  <text class="c" x="68" y="230" font-size="12.5">String b = new String("hi");</text>
+  <rect x="290" y="212" width="40" height="26" rx="5" fill="#fef3c7" stroke="#d97706"/>
+  <text class="c" x="310" y="230" font-size="10" text-anchor="middle">0x2B</text>
+  <text class="c" x="68" y="280" font-size="12.5">String c = "hi";</text>
+  <rect x="290" y="262" width="40" height="26" rx="5" fill="#fef3c7" stroke="#d97706"/>
+  <text class="c" x="310" y="280" font-size="10" text-anchor="middle">0x1A</text>
+
+  <rect x="430" y="104" width="482" height="230" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="b" x="450" y="136" font-size="16">HEAP</text>
+  <rect x="460" y="158" width="190" height="76" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text class="b" x="480" y="184" font-size="13">String pool @ 0x1A</text>
+  <text class="c" x="480" y="210" font-size="15">"hi"</text>
+  <text class="s" x="480" y="228" font-size="11">shared literal</text>
+
+  <rect x="690" y="158" width="200" height="76" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text class="b" x="710" y="184" font-size="13">new String @ 0x2B</text>
+  <text class="c" x="710" y="210" font-size="15">"hi"</text>
+  <text class="s" x="710" y="228" font-size="11">separate object</text>
+
+  <path class="l" d="M330 175 C380 175 400 190 456 190" marker-end="url(#a)"/>
+  <path class="l" d="M330 225 C430 225 600 210 686 206" marker-end="url(#a)"/>
+  <path class="l" d="M330 275 C380 275 400 220 456 210" marker-end="url(#a)"/>
+
+  <rect x="48" y="360" width="280" height="48" rx="10" fill="#ffe4e6" stroke="#e11d48"/>
+  <text class="c" x="68" y="390" font-size="14">a == b  →  false</text>
+  <rect x="340" y="360" width="280" height="48" rx="10" fill="#ccfbf1" stroke="#0d9488"/>
+  <text class="c" x="360" y="390" font-size="14">a.equals(b)  →  true</text>
+  <rect x="632" y="360" width="280" height="48" rx="10" fill="#ccfbf1" stroke="#0d9488"/>
+  <text class="c" x="652" y="390" font-size="14">a == c  →  true</text>
+</svg>

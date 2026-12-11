@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="t d">
+  <title id="t">How Java runs</title>
+  <desc id="d">Java source is compiled by javac to bytecode, which the JVM executes. The JDK contains the JRE, which contains the JVM.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#475569"/>
+    </marker>
+    <style>
+      .h{font-family:Arial,Helvetica,sans-serif;font-weight:700;fill:#0f172a}
+      .s{font-family:Arial,Helvetica,sans-serif;fill:#64748b}
+      .b{font-family:Arial,Helvetica,sans-serif;font-weight:600;fill:#1e293b}
+      .c{font-family:'Courier New',monospace;fill:#0f172a}
+      .l{stroke:#475569;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text class="h" x="48" y="48" font-size="26">How Java runs</text>
+  <text class="s" x="48" y="76" font-size="15">Source code is compiled to bytecode first, then the JVM executes it.</text>
+
+  <rect x="48" y="112" width="190" height="88" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="b" x="143" y="145" font-size="17" text-anchor="middle">Hello.java</text>
+  <text class="s" x="143" y="170" font-size="13" text-anchor="middle">source code you write</text>
+
+  <line class="l" x1="238" y1="156" x2="282" y2="156" marker-end="url(#a)"/>
+
+  <rect x="288" y="112" width="170" height="88" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text class="b" x="373" y="145" font-size="17" text-anchor="middle">javac</text>
+  <text class="s" x="373" y="170" font-size="13" text-anchor="middle">checks and compiles</text>
+
+  <line class="l" x1="458" y1="156" x2="502" y2="156" marker-end="url(#a)"/>
+
+  <rect x="508" y="112" width="190" height="88" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text class="b" x="603" y="145" font-size="17" text-anchor="middle">Hello.class</text>
+  <text class="s" x="603" y="170" font-size="13" text-anchor="middle">bytecode for the JVM</text>
+
+  <line class="l" x1="698" y1="156" x2="742" y2="156" marker-end="url(#a)"/>
+
+  <rect x="748" y="112" width="164" height="88" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text class="b" x="830" y="145" font-size="17" text-anchor="middle">JVM</text>
+  <text class="s" x="830" y="170" font-size="13" text-anchor="middle">runs the bytecode</text>
+
+  <text class="s" x="480" y="238" font-size="13" text-anchor="middle">The same .class file runs on Windows, macOS, and Linux — “write once, run anywhere”.</text>
+
+  <rect x="48" y="266" width="864" height="104" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="b" x="68" y="296" font-size="15">Inside the JVM</text>
+  <g font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle">
+    <rect x="68" y="312" width="148" height="42" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="142" y="338">Class loader</text>
+    <rect x="232" y="312" width="148" height="42" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="306" y="338">Bytecode verifier</text>
+    <rect x="396" y="312" width="148" height="42" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="470" y="338">Interpreter</text>
+    <rect x="560" y="312" width="148" height="42" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="634" y="338">JIT compiler</text>
+    <rect x="724" y="312" width="168" height="42" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="808" y="338">Garbage collector</text>
+  </g>
+  <g class="l">
+    <line x1="216" y1="333" x2="228" y2="333" marker-end="url(#a)"/>
+    <line x1="380" y1="333" x2="392" y2="333" marker-end="url(#a)"/>
+    <line x1="544" y1="333" x2="556" y2="333" marker-end="url(#a)"/>
+    <line x1="708" y1="333" x2="720" y2="333" marker-end="url(#a)"/>
+  </g>
+
+  <text class="b" x="48" y="414" font-size="15">The three acronyms</text>
+  <rect x="48" y="430" width="270" height="120" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="b" x="68" y="460" font-size="17">JDK</text>
+  <text class="s" x="68" y="486" font-size="13">What you install to develop.</text>
+  <text class="s" x="68" y="508" font-size="13">javac + JRE + tools (jar, javadoc).</text>
+
+  <line class="l" x1="318" y1="490" x2="354" y2="490" marker-end="url(#a)"/>
+
+  <rect x="360" y="430" width="270" height="120" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text class="b" x="380" y="460" font-size="17">JRE</text>
+  <text class="s" x="380" y="486" font-size="13">What is needed to run.</text>
+  <text class="s" x="380" y="508" font-size="13">JVM + core class libraries.</text>
+
+  <line class="l" x1="630" y1="490" x2="666" y2="490" marker-end="url(#a)"/>
+
+  <rect x="672" y="430" width="240" height="120" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text class="b" x="692" y="460" font-size="17">JVM</text>
+  <text class="s" x="692" y="486" font-size="13">Executes .class bytecode.</text>
+  <text class="s" x="692" y="508" font-size="13">JVM + libraries = JRE.</text>
+</svg>

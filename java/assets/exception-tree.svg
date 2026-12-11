@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="t d">
+  <title id="t">Java exception hierarchy</title>
+  <desc id="d">Throwable splits into Error and Exception. Exception splits into unchecked RuntimeException and checked exceptions.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .h{font-family:Arial,Helvetica,sans-serif;font-weight:700;fill:#0f172a}
+      .s{font-family:Arial,Helvetica,sans-serif;fill:#64748b}
+      .b{font-family:Arial,Helvetica,sans-serif;font-weight:600;fill:#1e293b}
+      .c{font-family:'Courier New',monospace;fill:#0f172a}
+      .l{stroke:#64748b;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text class="h" x="48" y="48" font-size="26">Exception hierarchy: what must you handle?</text>
+  <text class="s" x="48" y="76" font-size="15">Checked exceptions are enforced by the compiler. Unchecked exceptions are usually bugs.</text>
+
+  <rect x="380" y="104" width="200" height="50" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text class="b" x="480" y="135" font-size="16" text-anchor="middle">Throwable</text>
+
+  <path class="l" d="M430 154 L220 206" marker-end="url(#a)"/>
+  <path class="l" d="M530 154 L740 206" marker-end="url(#a)"/>
+
+  <rect x="70" y="216" width="300" height="128" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text class="b" x="92" y="246" font-size="17">Error</text>
+  <text class="s" x="92" y="270" font-size="12.5">JVM-level failure — usually fatal</text>
+  <text class="c" x="92" y="296" font-size="12.5">OutOfMemoryError</text>
+  <text class="c" x="92" y="318" font-size="12.5">StackOverflowError</text>
+  <text class="s" x="92" y="338" font-size="11.5">Normally let it propagate.</text>
+
+  <rect x="590" y="216" width="300" height="128" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="b" x="612" y="246" font-size="17">Exception</text>
+  <text class="s" x="612" y="270" font-size="12.5">Application-level problem</text>
+  <text class="s" x="612" y="296" font-size="12.5">Split into checked and unchecked.</text>
+  <text class="s" x="612" y="318" font-size="11.5">Catch only what you can handle.</text>
+
+  <path class="l" d="M680 344 L560 398" marker-end="url(#a)"/>
+  <path class="l" d="M800 344 L820 398" marker-end="url(#a)"/>
+
+  <rect x="430" y="408" width="250" height="132" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text class="b" x="452" y="438" font-size="15">RuntimeException</text>
+  <text class="s" x="452" y="460" font-size="12">unchecked — catch is optional</text>
+  <text class="c" x="452" y="486" font-size="12">NullPointerException</text>
+  <text class="c" x="452" y="508" font-size="12">IllegalArgumentException</text>
+  <text class="c" x="452" y="530" font-size="12">ArithmeticException</text>
+
+  <rect x="720" y="408" width="200" height="132" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text class="b" x="742" y="438" font-size="15">Checked</text>
+  <text class="s" x="742" y="460" font-size="12">catch or declare with throws</text>
+  <text class="c" x="742" y="486" font-size="12">IOException</text>
+  <text class="c" x="742" y="508" font-size="12">SQLException</text>
+  <text class="c" x="742" y="530" font-size="12">InterruptedException</text>
+
+  <text class="s" x="48" y="574" font-size="13">Python has no checked exceptions: every exception is optional to catch. Java’s compiler makes you decide.</text>
+</svg>

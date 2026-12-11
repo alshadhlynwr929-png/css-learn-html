@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="t d">
+  <title id="t">Java collection family</title>
+  <desc id="d">Iterable leads to Collection, which splits into List, Set, and Queue. Map is a separate key-value hierarchy.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .h{font-family:Arial,Helvetica,sans-serif;font-weight:700;fill:#0f172a}
+      .s{font-family:Arial,Helvetica,sans-serif;fill:#64748b}
+      .b{font-family:Arial,Helvetica,sans-serif;font-weight:600;fill:#1e293b}
+      .c{font-family:'Courier New',monospace;fill:#0f172a}
+      .l{stroke:#64748b;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="620" fill="#ffffff"/>
+  <text class="h" x="48" y="48" font-size="26">The Java collection family</text>
+  <text class="s" x="48" y="76" font-size="15">Pick by shape: key → value, unique elements, or an ordered sequence.</text>
+
+  <rect x="280" y="100" width="160" height="46" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text class="b" x="360" y="128" font-size="15" text-anchor="middle">Iterable</text>
+  <line class="l" x1="360" y1="146" x2="360" y2="174" marker-end="url(#a)"/>
+  <rect x="270" y="180" width="180" height="46" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text class="b" x="360" y="208" font-size="15" text-anchor="middle">Collection</text>
+
+  <path class="l" d="M300 226 L170 268" marker-end="url(#a)"/>
+  <path class="l" d="M360 226 L360 268" marker-end="url(#a)"/>
+  <path class="l" d="M420 226 L550 268" marker-end="url(#a)"/>
+
+  <rect x="40" y="276" width="260" height="270" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="b" x="60" y="304" font-size="15">List</text>
+  <text class="s" x="60" y="324" font-size="12">ordered · duplicates · index access</text>
+  <text class="c" x="60" y="356" font-size="13">ArrayList</text>
+  <text class="s" x="60" y="374" font-size="11.5">array-backed, fast get(i)</text>
+  <text class="c" x="60" y="402" font-size="13">LinkedList</text>
+  <text class="s" x="60" y="420" font-size="11.5">rarely used; deque-ish</text>
+  <text class="c" x="60" y="448" font-size="13">Vector</text>
+  <text class="s" x="60" y="466" font-size="11.5">legacy, synchronized</text>
+  <text class="s" x="60" y="506" font-size="12">Use when order matters and</text>
+  <text class="s" x="60" y="524" font-size="12">you need get(index).</text>
+
+  <rect x="330" y="276" width="260" height="270" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text class="b" x="350" y="304" font-size="15">Set</text>
+  <text class="s" x="350" y="324" font-size="12">unique elements · no duplicates</text>
+  <text class="c" x="350" y="356" font-size="13">HashSet</text>
+  <text class="s" x="350" y="374" font-size="11.5">no order, average O(1)</text>
+  <text class="c" x="350" y="402" font-size="13">LinkedHashSet</text>
+  <text class="s" x="350" y="420" font-size="11.5">insertion order</text>
+  <text class="c" x="350" y="448" font-size="13">TreeSet</text>
+  <text class="s" x="350" y="466" font-size="11.5">sorted, O(log n)</text>
+  <text class="s" x="350" y="506" font-size="12">Use when “already there?”</text>
+  <text class="s" x="350" y="524" font-size="12">is the main question.</text>
+
+  <rect x="620" y="276" width="300" height="270" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text class="b" x="640" y="304" font-size="15">Queue / Deque</text>
+  <text class="s" x="640" y="324" font-size="12">FIFO, LIFO, or priority order</text>
+  <text class="c" x="640" y="356" font-size="13">ArrayDeque</text>
+  <text class="s" x="640" y="374" font-size="11.5">stack or queue; no nulls</text>
+  <text class="c" x="640" y="402" font-size="13">PriorityQueue</text>
+  <text class="s" x="640" y="420" font-size="11.5">smallest / highest priority first</text>
+  <text class="c" x="640" y="448" font-size="13">BlockingQueue</text>
+  <text class="s" x="640" y="466" font-size="11.5">producer/consumer (concurrent)</text>
+  <text class="s" x="640" y="506" font-size="12">Use for processing work in</text>
+  <text class="s" x="640" y="524" font-size="12">a deliberate order.</text>
+
+  <rect x="690" y="100" width="230" height="150" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text class="b" x="710" y="128" font-size="15">Map</text>
+  <text class="s" x="710" y="148" font-size="12">key → value (not a Collection)</text>
+  <text class="c" x="710" y="176" font-size="13">HashMap</text>
+  <text class="c" x="710" y="198" font-size="13">LinkedHashMap</text>
+  <text class="c" x="710" y="220" font-size="13">TreeMap</text>
+  <text class="s" x="710" y="240" font-size="11.5">also: ConcurrentHashMap</text>
+
+  <text class="s" x="48" y="584" font-size="13">Ask three questions: Is it key → value? Must elements be unique? Does order matter?</text>
+  <text class="s" x="48" y="604" font-size="13">If you need thread safety, look in java.util.concurrent rather than wrapping a basic collection.</text>
+</svg>
