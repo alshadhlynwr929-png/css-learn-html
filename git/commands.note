@@ -1,147 +1,56 @@
-# Git Commands — Summary
+# Git Commands — Cheatsheet
 
-## How to push anything to GitHub — start here
-
-# 1. go into the folder that IS the repo
-#    git uses the nearest .git going up, so a parent folder = wrong repo
-cd /home/mm/Downloads/java/webLearn/css
-
-# 2. check which repo and remote you are actually on
-git rev-parse --show-toplevel        # repo root, e.g. .../webLearn/css
-git remote -v                        # must show github.com/<you>/<repo>.git
-
-# 3. see what changed
-git status
-
-# 4. stage it (everything, or just one path)
-git add -A                           # all changes
-git add filename                     # one file
-git add folder/                      # one folder
-
-# 5. save a snapshot
+## Push anything (daily)
+cd /home/mm/Downloads/java/webLearn/css   # the folder that IS the repo, not a parent
+git status                                # what changed
+git add -A                                # all | git add file | git add folder/
 git commit -m "what changed"
+git push                                  # first time: git push -u origin main
+git status -sb                            # "## main...origin/main" = synced
 
-# 6. upload
-git push                             # works after the first push of this branch
-# first push ever on a branch:  git push -u origin main
-
-# 7. confirm it worked
-git status -sb                       # "## main...origin/main" = synced
-git log --oneline -1
-
-My repo and its folder (one folder = one repo):
-
-repo: css-learn-html   folder: /home/mm/Downloads/java/webLearn/css   branch: main
-
-Three rules that prevent almost every push error:
-
-1. Run git inside the project folder, never in a parent folder.
-2. The repo must already exist on GitHub before the first push.
-   GitHub does not create it for you from `git push`.
-3. Never push an unrelated project into an existing repo with --force;
-   it erases the history already on GitHub.
-
-## Daily push (most of the time)
-
-cd /home/mm/Downloads/java/webLearn/css
-git status
-git add -A
+## Push one file/folder
+git add file.txt        # or: git add folder/
 git commit -m "what changed"
 git push
 
-## Push only one file or folder
-
-git add filename        # one file
-git add folder/         # one folder
-git commit -m "what changed"
-git push
-
-## First time ever on a machine (once)
-
-git config --global user.name "Your Name"
+## Setup once per machine
+git config --global user.name "Name"
 git config --global user.email "you@example.com"
+git config --global credential.helper store   # saves the PAT, asks once
 
-# save GitHub credentials (Personal Access Token) so you type them only once
-git config --global credential.helper store
-
-Without the name/email, the first commit fails with "Author identity unknown".
-
-## First-time setup (once per project)
-
-# 1. create repo and first commit
+## New project -> GitHub
 git init
 git add -A
 git commit -m "first commit"
-
-# 2. use GitHub's default branch name
 git branch -M main
-
-# 3. connect to GitHub and push
-git remote add origin <repo-url>
+git remote add origin https://github.com/<user>/<repo>.git
 git push -u origin main
 
-After the first push, plain `git push` is enough.
-
-## If the repo already exists on GitHub (README, license, etc.)
-
-git remote add origin <repo-url>
-git pull --rebase origin main     # get GitHub's files first
+## Repo already on GitHub (README, license, etc.)
+git remote add origin <url>
+git pull --rebase origin main     # take GitHub's files first
 git push -u origin main
 
-## Common first-push errors
+## Errors -> fix
+"Author identity unknown"          -> set user.name / user.email
+"remote origin already exists"     -> git remote set-url origin <url>
+"src refspec main does not match"  -> commit first, or: git branch -M main
+"rejected (fetch first)"           -> git pull --rebase origin main, then push
+"password authentication removed"  -> use a Personal Access Token as password
+"Repository not found"             -> wrong folder, wrong repo name, or placeholder URL
+                                      git rev-parse --show-toplevel   # which repo?
+                                      git remote -v                   # which URL?
+                                      fix: cd into the right project, or
+                                      git remote set-url origin <real-url>
+"unrelated histories"              -> different projects: make a new repo, never --force
 
-- "Author identity unknown"        -> set user.name / user.email (see above)
-- "remote origin already exists"   -> git remote set-url origin <repo-url>
-- "src refspec main does not match any" -> no commit yet, or branch is master:
-  git branch -M main
-- "rejected (fetch first)"         -> git pull --rebase origin main, then push
-- "password authentication was removed" -> use a Personal Access Token as the password
-- "Repository not found"           -> wrong folder, or placeholder URL (see below)
-- check the remote URL with:       git remote -v
+## Rules
+- One folder = one repo. Run git inside it; a parent folder = wrong repo.
+- The GitHub repo must exist first; `git push` cannot create it.
+- --force erases the history on GitHub. Don't.
+- Deleting .git unlinks the project and removes its history.
 
-## Error: "Repository not found" (https://github.com/USERNAME/REPOSITORY.git)
-
-Cause: the remote URL is still the template placeholder, or you are running git
-in a parent folder that is its own repo (git uses the nearest .git going up).
-
-# 1. see which repo and remote git is really using
-git rev-parse --show-toplevel
-git remote -v
-
-# 2. if the URL shows USERNAME/REPOSITORY, that remote is dead — remove it
-git remote remove origin
-
-# 3. or point it at the real repo
-git remote set-url origin https://github.com/<user>/<repo>.git
-
-# 4. go into the folder that has the correct remote, then pull
-cd path/to/project
-git pull --rebase origin main
-
-When to use: `git pull` / `git push` says "Repository not found", or the URL in
-the error contains USERNAME/REPOSITORY. Check the folder first — the fix is
-usually "cd into the right project", not changing any URL.
-
-Real example from this machine: running git in /home/mm/Downloads/java/webLearn
-used the parent repo /home/mm/Downloads/java, whose origin was still
-https://github.com/USERNAME/REPOSITORY.git. The fix was:
-  cd /home/mm/Downloads/java/webLearn/css
-  git pull --rebase origin main
-Then the parent repo's dead remote was removed with:
-  git -C /home/mm/Downloads/java remote remove origin
-
-Note: "Repository not found" can also mean the repo name is wrong, or the repo
-is private and your saved token has no access. Check the name on GitHub first:
-https://github.com/<user>?tab=repositories
-
-## Notes
-
-- `git add -A` = all changes; `git add <path>` = only that file/folder
-- Git cannot track empty folders
-- Push asks for username + Personal Access Token; save it once with:
-  git config --global credential.helper store
-- Create the PAT on GitHub: Settings -> Developer settings -> Personal access tokens
-- Delete `.git` folder to un-link a project from git entirely (removes history)
-- Warn: /home/mm/Downloads/java is ALSO a git repo (local only, no remote) and
-  it contains webLearn/css as a nested repo. Running git in webLearn/ therefore
-  uses the parent repo. Always cd into webLearn/css before pushing CSS work.
+## On this machine
+- Repo css-learn-html -> /home/mm/Downloads/java/webLearn/css (branch main)
+- /home/mm/Downloads/java is also a repo (local only) and holds webLearn/css as a
+  nested repo -> running git in webLearn/ or above uses the wrong one.
