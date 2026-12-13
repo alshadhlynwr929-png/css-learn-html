@@ -1,7 +1,49 @@
 # Git Commands — Summary
 
+## How to push anything to GitHub — start here
+
+# 1. go into the folder that IS the repo
+#    git uses the nearest .git going up, so a parent folder = wrong repo
+cd /home/mm/Downloads/java/webLearn/css
+
+# 2. check which repo and remote you are actually on
+git rev-parse --show-toplevel        # repo root, e.g. .../webLearn/css
+git remote -v                        # must show github.com/<you>/<repo>.git
+
+# 3. see what changed
+git status
+
+# 4. stage it (everything, or just one path)
+git add -A                           # all changes
+git add filename                     # one file
+git add folder/                      # one folder
+
+# 5. save a snapshot
+git commit -m "what changed"
+
+# 6. upload
+git push                             # works after the first push of this branch
+# first push ever on a branch:  git push -u origin main
+
+# 7. confirm it worked
+git status -sb                       # "## main...origin/main" = synced
+git log --oneline -1
+
+My repo and its folder (one folder = one repo):
+
+repo: css-learn-html   folder: /home/mm/Downloads/java/webLearn/css   branch: main
+
+Three rules that prevent almost every push error:
+
+1. Run git inside the project folder, never in a parent folder.
+2. The repo must already exist on GitHub before the first push.
+   GitHub does not create it for you from `git push`.
+3. Never push an unrelated project into an existing repo with --force;
+   it erases the history already on GitHub.
+
 ## Daily push (most of the time)
 
+cd /home/mm/Downloads/java/webLearn/css
 git status
 git add -A
 git commit -m "what changed"
@@ -80,6 +122,18 @@ When to use: `git pull` / `git push` says "Repository not found", or the URL in
 the error contains USERNAME/REPOSITORY. Check the folder first — the fix is
 usually "cd into the right project", not changing any URL.
 
+Real example from this machine: running git in /home/mm/Downloads/java/webLearn
+used the parent repo /home/mm/Downloads/java, whose origin was still
+https://github.com/USERNAME/REPOSITORY.git. The fix was:
+  cd /home/mm/Downloads/java/webLearn/css
+  git pull --rebase origin main
+Then the parent repo's dead remote was removed with:
+  git -C /home/mm/Downloads/java remote remove origin
+
+Note: "Repository not found" can also mean the repo name is wrong, or the repo
+is private and your saved token has no access. Check the name on GitHub first:
+https://github.com/<user>?tab=repositories
+
 ## Notes
 
 - `git add -A` = all changes; `git add <path>` = only that file/folder
@@ -88,3 +142,6 @@ usually "cd into the right project", not changing any URL.
   git config --global credential.helper store
 - Create the PAT on GitHub: Settings -> Developer settings -> Personal access tokens
 - Delete `.git` folder to un-link a project from git entirely (removes history)
+- Warn: /home/mm/Downloads/java is ALSO a git repo (local only, no remote) and
+  it contains webLearn/css as a nested repo. Running git in webLearn/ therefore
+  uses the parent repo. Always cd into webLearn/css before pushing CSS work.
